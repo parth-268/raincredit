@@ -1,57 +1,64 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import EventsSection from "@/components/EventsSection";
-import SponsorsSection from "@/components/SponsorsSection";
-import GallerySection from "@/components/GallerySection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
-import StarField from "@/components/StarField";
-import SchedulePreview from "@/components/SchedulePreview";
+import { useState } from "react";
+import Navbar, { TabId } from "@/components/Navbar";
+import WaterWallet from "@/components/WaterWallet";
+import StatsCards from "@/components/StatsCards";
+import MarketChart from "@/components/MarketChart";
+import RecentActivity from "@/components/RecentActivity";
+import MarketplacePanel from "@/components/MarketplacePanel";
+import BillsPanel from "@/components/BillsPanel";
+import SensorsPanel from "@/components/SensorsPanel";
+import { toast } from "sonner";
 
 const Index = () => {
-  const location = useLocation();
+  const [activeTab, setActiveTab] = useState<TabId>("dashboard");
+  const [credits, setCredits] = useState(478.32);
+  const [litres, setLitres] = useState(47832);
 
-  // --- SCROLL FIX START ---
-  useEffect(() => {
-    if (location.hash) {
-      // 1. Try to find the section immediately
-      const element = document.querySelector(location.hash);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      } else {
-        // 2. If not found (DOM rendering lag), wait 100ms and try again
-        setTimeout(() => {
-          const retryElement = document.querySelector(location.hash);
-          if (retryElement) {
-            retryElement.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      }
-    } else {
-      // If just '/' (no hash), scroll to top
-      window.scrollTo(0, 0);
-    }
-  }, [location]);
-  // --- SCROLL FIX END ---
+  const handleRedeem = (amount: number) => {
+    setCredits((prev) => prev - amount);
+    toast.success(`₹${amount.toFixed(2)} redeemed against your water bill`);
+  };
 
   return (
-    <main className="min-h-screen bg-background overflow-x-hidden relative">
-      <StarField />
-      <div className="relative z-10">
-        <Navbar />
-        <HeroSection />
-        <AboutSection />
-        <SchedulePreview />
-        <EventsSection />
-        <SponsorsSection />
-        <GallerySection />
-        <ContactSection />
-        <Footer />
-      </div>
-    </main>
+    <div className="min-h-screen bg-background">
+      <Navbar activeTab={activeTab} onTabChange={setActiveTab} />
+      <main className="container mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h2 className="font-display text-2xl font-bold text-foreground">
+            Good morning, Priya 👋
+          </h2>
+          <p className="font-body text-muted-foreground">
+            {activeTab === "dashboard" && "Your rooftop harvested 1,240L in the last rainfall."}
+            {activeTab === "marketplace" && "3 corporates are actively buying credits today."}
+            {activeTab === "bills" && "Your next BWSSB bill is due on 15 April."}
+            {activeTab === "sensors" && "All sensors operational. Last sync 2 minutes ago."}
+          </p>
+        </div>
+
+        {activeTab === "dashboard" && (
+          <>
+            <div className="mb-8">
+              <WaterWallet credits={credits} litres={litres} onRedeem={handleRedeem} />
+            </div>
+            <div className="mb-8">
+              <StatsCards />
+            </div>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+              <div className="lg:col-span-3">
+                <MarketChart />
+              </div>
+              <div className="lg:col-span-2">
+                <RecentActivity />
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeTab === "marketplace" && <MarketplacePanel />}
+        {activeTab === "bills" && <BillsPanel />}
+        {activeTab === "sensors" && <SensorsPanel />}
+      </main>
+    </div>
   );
 };
 
