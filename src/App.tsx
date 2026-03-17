@@ -26,7 +26,7 @@ const App = () => (
       />
       <BrowserRouter>
         <SidebarProvider>
-          <div className="min-h-screen flex w-full">
+          <div className="min-h-screen flex w-full bg-gradient-to-br from-background via-background to-muted/30">
             <AppSidebar />
             <div className="flex-1 flex flex-col min-w-0">
               <header className="sticky top-0 z-40 h-14 flex items-center border-b border-border bg-background/80 backdrop-blur-xl md:hidden">
@@ -37,15 +37,41 @@ const App = () => (
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg gradient-water">
                     <Droplets className="h-3.5 w-3.5 text-primary-foreground" />
                   </div>
-                  <span className="font-display text-sm font-bold text-foreground tracking-tight">RainCredit</span>
+                  <div className="flex flex-col leading-tight">
+                    <span className="font-display text-sm font-bold text-foreground tracking-tight">RainCredit</span>
+                    <span className="text-[10px] text-muted-foreground font-mono">
+                      ● SYSTEM LIVE · RainChain v1
+                    </span>
+                  </div>
                 </div>
               </header>
-              <main className="flex-1">
+              <main className="flex-1 transition-all duration-300">
                 <Routes>
                   <Route path="/" element={<Landing />} />
-                  <Route path="/dashboard" element={<Dashboard />} />
-                  <Route path="/corporate" element={<Corporate />} />
-                  <Route path="/admin" element={<Admin />} />
+                  <Route
+                    path="/dashboard"
+                    element={
+                      <div className="max-w-7xl mx-auto w-full px-4 py-6">
+                        <Dashboard />
+                      </div>
+                    }
+                  />
+                  <Route
+                    path="/corporate"
+                    element={
+                      <div className="max-w-7xl mx-auto w-full px-4 py-6">
+                        <Corporate />
+                      </div>
+                    }
+                  />
+                  <Route
+                    path="/admin"
+                    element={
+                      <div className="max-w-7xl mx-auto w-full px-4 py-6">
+                        <Admin />
+                      </div>
+                    }
+                  />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
