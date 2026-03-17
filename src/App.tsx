@@ -1,73 +1,60 @@
-// src/App.tsx
-import { Suspense, lazy } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ErrorBoundary from "./components/ErrorBoundary";
-import ScrollToTop from "./components/ScrollToTop"; // Logic: Auto-scroll on route change
-import BackToTopButton from "./components/BackToTopButton"; // UI: Rocket Button (Add this import)
-import SchedulePage from "./components/pages/SchedulePage";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/AppSidebar";
+import { Droplets, Menu } from "lucide-react";
+import Landing from "./pages/Landing";
+import Dashboard from "./pages/Dashboard";
+import Corporate from "./pages/Corporate";
+import Admin from "./pages/Admin";
+import NotFound from "./pages/NotFound";
 
-// Lazy load pages for better performance
-const Index = lazy(() => import("./pages/Index"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const EventDetails = lazy(() => import("./components/pages/EventDetails"));
-const GalleryDetails = lazy(() => import("./components/pages/GalleryDetails"));
+const queryClient = new QueryClient();
 
-// Loading fallback component
-const PageLoader = () => (
-  <div className="min-h-screen bg-background flex items-center justify-center">
-    <div className="relative">
-      <div className="w-16 h-16 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-      <div
-        className="absolute inset-0 w-16 h-16 border-4 border-transparent border-t-accent rounded-full animate-spin"
-        style={{ animationDirection: "reverse", animationDuration: "1s" }}
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner
+        position="top-right"
+        toastOptions={{
+          style: { borderRadius: '14px', fontSize: '13px', fontFamily: 'DM Sans, system-ui, sans-serif' },
+        }}
       />
-    </div>
-  </div>
+      <BrowserRouter>
+        <SidebarProvider>
+          <div className="min-h-screen flex w-full">
+            <AppSidebar />
+            <div className="flex-1 flex flex-col min-w-0">
+              <header className="sticky top-0 z-40 h-14 flex items-center border-b border-border bg-background/80 backdrop-blur-xl md:hidden">
+                <SidebarTrigger className="ml-3 text-muted-foreground hover:text-foreground transition-colors">
+                  <Menu className="h-5 w-5" />
+                </SidebarTrigger>
+                <div className="flex items-center gap-2 ml-3">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg gradient-water">
+                    <Droplets className="h-3.5 w-3.5 text-primary-foreground" />
+                  </div>
+                  <span className="font-display text-sm font-bold text-foreground tracking-tight">RainCredit</span>
+                </div>
+              </header>
+              <main className="flex-1">
+                <Routes>
+                  <Route path="/" element={<Landing />} />
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/corporate" element={<Corporate />} />
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </main>
+            </div>
+          </div>
+        </SidebarProvider>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
 );
-
-// Configure React Query with optimized settings
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-      retry: 1,
-      staleTime: 5 * 60 * 1000, // 5 minutes
-    },
-  },
-});
-
-const App = () => {
-  return (
-    <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            {/* 1. Logic: Resets scroll position when route changes */}
-            <ScrollToTop />
-
-            {/* 2. UI: The manual 'Rocket' button (Visible on all pages) */}
-            <BackToTopButton />
-
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/events/:eventId" element={<EventDetails />} />
-                <Route path="/gallery/:year" element={<GalleryDetails />} />
-                <Route path="/schedule" element={<SchedulePage />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </BrowserRouter>
-        </TooltipProvider>
-      </QueryClientProvider>
-    </ErrorBoundary>
-  );
-};
 
 export default App;
