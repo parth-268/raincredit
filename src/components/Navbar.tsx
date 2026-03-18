@@ -1,4 +1,5 @@
 import { Droplets, Bell, User } from "lucide-react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
 export type TabId = "dashboard" | "marketplace" | "bills" | "sensors";
@@ -10,33 +11,45 @@ const tabs: { id: TabId; label: string }[] = [
   { id: "sensors", label: "Sensors" },
 ];
 
+// NOTE: Parent component should initialize activeTab like:
+// const [activeTab, setActiveTab] = useState(
+//   () => localStorage.getItem("raincredit_active_tab") || "dashboard"
+// );
 interface NavbarProps {
   activeTab: TabId;
   onTabChange: (tab: TabId) => void;
 }
 
 const Navbar = ({ activeTab, onTabChange }: NavbarProps) => {
+  useEffect(() => {
+    localStorage.setItem("raincredit_active_tab", activeTab);
+  }, [activeTab]);
   return (
-    <nav className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-lg">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+    <nav className="sticky top-0 z-[100] border-b border-border bg-background/95 backdrop-blur-lg">
+      <div className="w-full flex h-16 items-center justify-between px-6">
         <div className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg gradient-water">
             <Droplets className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="font-display text-xl font-bold text-foreground">
-            RainCredit
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="font-display text-xl font-bold text-foreground">
+              RainCredit
+            </span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono">
+              LIVE
+            </span>
+          </div>
         </div>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="flex items-center gap-2 overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => onTabChange(tab.id)}
               className={`relative rounded-lg px-4 py-2 font-body text-sm font-medium transition-all ${
                 activeTab === tab.id
-                  ? "text-primary bg-primary/5"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  ? "text-primary bg-primary/10"
+                  : "text-foreground hover:text-primary hover:bg-muted/60"
               }`}
             >
               {tab.label}
@@ -48,7 +61,11 @@ const Navbar = ({ activeTab, onTabChange }: NavbarProps) => {
         </div>
 
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" className="relative text-muted-foreground">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative text-muted-foreground"
+          >
             <Bell className="h-5 w-5" />
             <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent" />
           </Button>

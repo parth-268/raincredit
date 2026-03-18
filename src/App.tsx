@@ -21,7 +21,11 @@ const App = () => (
       <Sonner
         position="top-right"
         toastOptions={{
-          style: { borderRadius: '14px', fontSize: '13px', fontFamily: 'DM Sans, system-ui, sans-serif' },
+          style: {
+            borderRadius: "14px",
+            fontSize: "13px",
+            fontFamily: "DM Sans, system-ui, sans-serif",
+          },
         }}
       />
       <BrowserRouter>
@@ -29,23 +33,25 @@ const App = () => (
           <div className="min-h-screen flex w-full bg-gradient-to-br from-background via-background to-muted/30">
             <AppSidebar />
             <div className="flex-1 flex flex-col min-w-0">
-              <header className="sticky top-0 z-40 h-14 flex items-center border-b border-border bg-background/80 backdrop-blur-xl md:hidden">
+              <header className="sticky top-0 z-[100] h-14 flex items-center border-b border-border bg-background/95 backdrop-blur-xl">
                 <SidebarTrigger className="ml-3 text-muted-foreground hover:text-foreground transition-colors">
                   <Menu className="h-5 w-5" />
                 </SidebarTrigger>
-                <div className="flex items-center gap-2 ml-3">
+                <div className="flex items-center gap-3 ml-4">
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg gradient-water">
                     <Droplets className="h-3.5 w-3.5 text-primary-foreground" />
                   </div>
                   <div className="flex flex-col leading-tight">
-                    <span className="font-display text-sm font-bold text-foreground tracking-tight">RainCredit</span>
+                    <span className="font-display text-sm font-bold text-foreground tracking-tight">
+                      RainCredit
+                    </span>
                     <span className="text-[10px] text-muted-foreground font-mono">
                       ● SYSTEM LIVE · RainChain v1
                     </span>
                   </div>
                 </div>
               </header>
-              <main className="flex-1 transition-all duration-300">
+              <main className="flex-1 transition-all duration-300 pt-2">
                 <Routes>
                   <Route path="/" element={<Landing />} />
                   <Route

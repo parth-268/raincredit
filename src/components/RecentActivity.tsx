@@ -50,32 +50,46 @@ const RecentActivity = () => {
       transition={{ duration: 0.5, delay: 0.4 }}
       className="rounded-2xl border border-border bg-card p-6 shadow-card"
     >
-      <h3 className="mb-4 font-display text-lg font-semibold text-foreground">Recent Activity</h3>
+      <h3 className="mb-4 font-display text-lg font-semibold text-foreground">
+        Recent Activity
+      </h3>
       <div className="space-y-4">
         {activities.map((activity, i) => {
           const Icon = typeIcons[activity.type as keyof typeof typeIcons];
           return (
             <div key={i} className="flex items-center gap-4">
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                activity.type === "harvest" ? "bg-primary/10 text-primary" :
-                activity.type === "sale" ? "bg-secondary/10 text-secondary" :
-                "bg-secondary/10 text-secondary"
-              }`}>
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                  activity.type === "harvest"
+                    ? "bg-primary/10 text-primary"
+                    : activity.type === "sale"
+                      ? "bg-secondary/10 text-secondary"
+                      : "bg-secondary/10 text-secondary"
+                }`}
+              >
                 <Icon className="h-5 w-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="truncate font-display text-sm font-medium text-foreground">{activity.title}</p>
-                <p className="font-body text-xs text-muted-foreground">{activity.time}</p>
+                <p className="truncate font-display text-sm font-medium text-foreground">
+                  {activity.title}
+                </p>
+                <p className="font-body text-xs text-muted-foreground">
+                  {activity.time}
+                </p>
               </div>
               <div className="text-right">
-                <p className="font-display text-sm font-semibold text-foreground">{activity.amount}</p>
+                <p className="font-display text-sm font-semibold text-foreground">
+                  {activity.amount}
+                </p>
                 <div className="flex items-center justify-end gap-1">
                   {activity.status === "pending" ? (
                     <Clock className="h-3 w-3 text-accent" />
                   ) : (
                     <CheckCircle2 className="h-3 w-3 text-secondary" />
                   )}
-                  <span className={`font-body text-xs ${activity.status === "pending" ? "text-accent" : "text-muted-foreground"}`}>
+                  <span
+                    className={`font-body text-xs ${activity.status === "pending" ? "text-accent" : "text-muted-foreground"}`}
+                  >
                     {activity.credits}
                   </span>
                 </div>

@@ -7,7 +7,15 @@ import RedeemDialog from "@/components/RedeemDialog";
 const TARGET_LITRES = 47832;
 const TARGET_CREDITS = 478.32;
 
-const AnimatedCounter = ({ target, decimals = 0, duration = 2000 }: { target: number; decimals?: number; duration?: number }) => {
+const AnimatedCounter = ({
+  target,
+  decimals = 0,
+  duration = 2000,
+}: {
+  target: number;
+  decimals?: number;
+  duration?: number;
+}) => {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -24,7 +32,10 @@ const AnimatedCounter = ({ target, decimals = 0, duration = 2000 }: { target: nu
 
   return (
     <span className="tabular-nums">
-      {count.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+      {count.toLocaleString("en-IN", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })}
     </span>
   );
 };
@@ -60,16 +71,22 @@ const WaterWallet = ({ credits, litres, onRedeem }: WaterWalletProps) => {
           </div>
 
           <div className="mb-6 mt-4">
-            <p className="font-body text-sm text-primary-foreground/70">Total Litres Harvested</p>
+            <p className="font-body text-sm text-primary-foreground/70">
+              Total Litres Harvested
+            </p>
             <h1 className="font-display text-5xl font-extrabold tracking-tight md:text-6xl">
               <AnimatedCounter target={litres} />
-              <span className="ml-2 text-2xl font-medium text-primary-foreground/60">L</span>
+              <span className="ml-2 text-2xl font-medium text-primary-foreground/60">
+                L
+              </span>
             </h1>
           </div>
 
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-body text-sm text-primary-foreground/70">Credit Balance</p>
+              <p className="font-body text-sm text-primary-foreground/70">
+                Credit Balance
+              </p>
               <div className="flex items-baseline gap-1">
                 <span className="font-display text-3xl font-bold">
                   ₹<AnimatedCounter target={credits} decimals={2} />

@@ -1,4 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
 
 @tailwind base;
 @tailwind components;
@@ -83,23 +92,29 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: "DM Sans", system-ui, sans-serif;
     line-height: 1.6;
     letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', system-ui, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Inter", system-ui, sans-serif;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Inter", system-ui, sans-serif;
   }
   .font-body {
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: "DM Sans", system-ui, sans-serif;
   }
   .gradient-water {
     background: linear-gradient(135deg, hsl(209, 68%, 54%), hsl(200, 80%, 60%));
@@ -108,13 +123,26 @@
     background: linear-gradient(135deg, hsl(160, 65%, 38%), hsl(155, 70%, 48%));
   }
   .gradient-hero {
-    background: linear-gradient(145deg, hsl(222, 30%, 12%) 0%, hsl(209, 68%, 30%) 50%, hsl(160, 65%, 28%) 100%);
+    background: linear-gradient(
+      145deg,
+      hsl(222, 30%, 12%) 0%,
+      hsl(209, 68%, 30%) 50%,
+      hsl(160, 65%, 28%) 100%
+    );
   }
   .gradient-glass {
-    background: linear-gradient(135deg, hsla(0, 0%, 100%, 0.12), hsla(0, 0%, 100%, 0.04));
+    background: linear-gradient(
+      135deg,
+      hsla(0, 0%, 100%, 0.12),
+      hsla(0, 0%, 100%, 0.04)
+    );
   }
   .gradient-subtle {
-    background: linear-gradient(180deg, hsl(210, 33%, 97%) 0%, hsl(210, 25%, 94%) 100%);
+    background: linear-gradient(
+      180deg,
+      hsl(210, 33%, 97%) 0%,
+      hsl(210, 25%, 94%) 100%
+    );
   }
   .shadow-card {
     box-shadow: var(--shadow-sm);
@@ -147,14 +175,18 @@
     position: relative;
   }
   .border-gradient::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     padding: 1px;
     background: linear-gradient(135deg, hsl(209, 68%, 54%), hsl(160, 65%, 38%));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
   }
@@ -164,7 +196,7 @@
     position: relative;
   }
   .pulse-dot::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -3px;
     border-radius: 50%;
@@ -174,18 +206,34 @@
   }
 
   @keyframes pulse-ring {
-    0%, 100% { transform: scale(1); opacity: 0.4; }
-    50% { transform: scale(1.8); opacity: 0; }
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.4;
+    }
+    50% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
   }
 
   @keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
   }
 
   .animate-float {
@@ -197,7 +245,12 @@
   }
 
   .shimmer {
-    background: linear-gradient(90deg, transparent 0%, hsla(0,0%,100%,0.08) 50%, transparent 100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsla(0, 0%, 100%, 0.08) 50%,
+      transparent 100%
+    );
     background-size: 200% 100%;
     animation: shimmer 3s ease-in-out infinite;
   }
@@ -219,4 +272,11 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary));
+}
+
+.navbar-fix {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
 }
