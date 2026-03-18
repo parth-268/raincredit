@@ -51,7 +51,7 @@ const defaultBuyers = [
 
 const defaultListings = [
   {
-    household: "Priya M.",
+    household: "Babu Mosai ",
     litres: 8240,
     credits: 82,
     price: 12.0,

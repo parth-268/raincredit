@@ -62,11 +62,11 @@ const defaultSensorReadings = [
 ];
 
 const defaultLeaderboard = [
-  { name: "Priya M.", ward: 12, tokens: 482, trend: "+12%" },
-  { name: "Rajesh K.", ward: 12, tokens: 456, trend: "+8%" },
-  { name: "Anita S.", ward: 12, tokens: 421, trend: "+15%" },
-  { name: "Suresh P.", ward: 12, tokens: 389, trend: "+5%" },
-  { name: "Meena D.", ward: 12, tokens: 345, trend: "+9%" },
+  { name: "Babu Mosai", ward: 12, tokens: 482, trend: "+12%" },
+  { name: "Rajesh Kumar", ward: 12, tokens: 456, trend: "+8%" },
+  { name: "Anita Sharma", ward: 12, tokens: 421, trend: "+15%" },
+  { name: "Suresh Patel", ward: 12, tokens: 389, trend: "+5%" },
+  { name: "Meena Das", ward: 12, tokens: 345, trend: "+9%" },
 ];
 
 const statCards = [
@@ -261,7 +261,7 @@ const Dashboard = () => {
             Household Dashboard
           </p>
           <h1 className="font-display text-2xl font-bold text-foreground tracking-tight">
-            Mrs. Mukherjeeeee's Home
+            Babu Mosai's Home
           </h1>
           <p className="font-body text-sm text-muted-foreground mt-0.5">
             Bhubaneswar Ward 12 · Last sync 2 min ago

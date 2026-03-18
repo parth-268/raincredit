@@ -66,7 +66,7 @@ const wardColors: Record<string, string> = {
 
 const households = [
   {
-    name: "Priya Mohanty",
+    name: "Babu Mosai",
     ward: 12,
     sensor: true,
     litres: "8,240",

@@ -76,7 +76,7 @@ const Index = () => {
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h2 className="font-display text-2xl font-bold text-foreground">
-            Good morning, Mr. Mukherjeeee 👋
+            Good morning, Mr. Babu Mosai 👋
           </h2>
           <div className="flex justify-end mb-4">
             <button
