@@ -26,10 +26,16 @@ import {
 const navItems = [
   { title: "Home", url: "/", icon: Home, desc: "Landing page" },
   {
-    title: "Household",
+    title: "Summary",
+    url: "/summary",
+    icon: LayoutDashboard,
+    desc: "Overview",
+  },
+  {
+    title: "Household Dashboard",
     url: "/dashboard",
     icon: LayoutDashboard,
-    desc: "Your water wallet",
+    desc: "Overview",
   },
   {
     title: "Corporate",
@@ -37,7 +43,12 @@ const navItems = [
     icon: Building2,
     desc: "ESG portal",
   },
-  { title: "Municipal", url: "/admin", icon: Landmark, desc: "Admin panel" },
+  {
+    title: "Municipal",
+    url: "/admin",
+    icon: Landmark,
+    desc: "Admin panel",
+  },
 ];
 
 export function AppSidebar() {
@@ -97,8 +108,11 @@ export function AppSidebar() {
                         to={item.url}
                         end={item.url === "/"}
                         title={collapsed ? item.title : undefined}
-                        className={`group relative rounded-lg transition-all duration-200 hover:bg-sidebar-accent/70 focus:outline-none focus:ring-2 focus:ring-sidebar-ring/40 hover:scale-[1.01] ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}
-                        activeClassName="bg-sidebar-accent text-sidebar-accent-foreground"
+                        className={`group relative rounded-lg transition-all duration-200 hover:bg-sidebar-accent/70 focus:outline-none focus:ring-2 focus:ring-sidebar-ring/40 hover:scale-[1.01] ${
+                          active
+                            ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                            : ""
+                        }`}
                       >
                         {active && (
                           <span className="absolute left-0 top-1/2 -translate-y-1/2 h-7 w-[3px] rounded-r-full bg-primary shadow-[0_0_10px_hsl(var(--primary)/0.6)]" />

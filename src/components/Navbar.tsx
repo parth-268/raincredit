@@ -26,21 +26,7 @@ const Navbar = ({ activeTab, onTabChange }: NavbarProps) => {
   }, [activeTab]);
   return (
     <nav className="sticky top-0 z-[100] border-b border-border bg-background/95 backdrop-blur-lg">
-      <div className="w-full flex h-16 items-center justify-between px-6">
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg gradient-water">
-            <Droplets className="h-5 w-5 text-primary-foreground" />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-display text-xl font-bold text-foreground">
-              RainCredit
-            </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono">
-              LIVE
-            </span>
-          </div>
-        </div>
-
+      <div className="w-full flex h-12 items-center justify-between px-1">
         <div className="flex items-center gap-2 overflow-x-auto">
           {tabs.map((tab) => (
             <button

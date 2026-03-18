@@ -8,44 +8,43 @@ import MarketplacePanel from "@/components/MarketplacePanel";
 import BillsPanel from "@/components/BillsPanel";
 import SensorsPanel from "@/components/SensorsPanel";
 import { toast } from "sonner";
+import { getEngine, updateEngine } from "@/lib/engine";
 
-const Index = () => {
+const Summary = () => {
   const [activeTab, setActiveTab] = useState<TabId>(() => {
     return (
       (localStorage.getItem("raincredit_active_tab") as TabId) || "dashboard"
     );
   });
 
-  const [credits, setCredits] = useState(() => {
-    const stored = localStorage.getItem("raincredit_credits");
-    return stored ? parseFloat(stored) : 478.32;
-  });
-
-  const [litres, setLitres] = useState(() => {
-    const stored = localStorage.getItem("raincredit_litres");
-    return stored ? parseInt(stored) : 47832;
-  });
+  const [engine, setEngine] = useState(() => getEngine());
 
   useEffect(() => {
     localStorage.setItem("raincredit_active_tab", activeTab);
   }, [activeTab]);
 
   useEffect(() => {
-    localStorage.setItem("raincredit_credits", credits.toString());
-  }, [credits]);
-
-  useEffect(() => {
-    localStorage.setItem("raincredit_litres", litres.toString());
-  }, [litres]);
+    const handler = () => setEngine(getEngine());
+    window.addEventListener("raincredit_engine_updated", handler);
+    return () =>
+      window.removeEventListener("raincredit_engine_updated", handler);
+  }, []);
 
   const handleRedeem = (amount: number) => {
-    if (amount > credits) {
+    if (amount > engine.credits) {
       toast.error("Insufficient credits");
       return;
     }
 
-    setCredits((prev) => prev - amount);
-    setLitres((prev) => prev - Math.floor(amount * 100));
+    const updated = {
+      ...engine,
+      credits: engine.credits - amount,
+      litres: engine.litres - Math.floor(amount * 100),
+    };
+
+    updateEngine(updated);
+    setEngine(updated);
+    window.dispatchEvent(new Event("raincredit_engine_updated"));
 
     toast.success(`₹${amount.toFixed(2)} redeemed`, {
       description: "Applied to your water bill successfully.",
@@ -56,29 +55,12 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar activeTab={activeTab} onTabChange={setActiveTab} />
 
-      {/* Fallback Navigation Tabs (for visibility/debug) */}
-      <div className="flex gap-2 px-4 py-2 border-b border-border bg-background sticky top-0 z-10">
-        {["dashboard", "marketplace", "bills", "sensors"].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab as TabId)}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition ${
-              activeTab === tab
-                ? "bg-primary text-white"
-                : "bg-muted text-foreground hover:bg-muted/70"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      <main className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h2 className="font-display text-2xl font-bold text-foreground">
+      <main className="max-w-7xl mx-auto w-full px-2 py-4">
+        <div className="mb-10 flex flex-col gap-4">
+          <h2 className="font-display text-3xl font-bold text-foreground tracking-tight">
             Good morning, Mr. Babu Mosai 👋
           </h2>
-          <div className="flex justify-end mb-4">
+          <div className="flex justify-end">
             <button
               onClick={() => {
                 localStorage.clear();
@@ -89,7 +71,7 @@ const Index = () => {
               Reset Demo
             </button>
           </div>
-          <p className="font-body text-muted-foreground">
+          <p className="font-body text-muted-foreground max-w-xl">
             {activeTab === "dashboard" &&
               "Your rooftop harvested 1,240L in the last rainfall."}
             {activeTab === "marketplace" &&
@@ -99,24 +81,21 @@ const Index = () => {
             {activeTab === "sensors" &&
               "All sensors operational. Last sync 2 minutes ago."}
           </p>
-          <p className="text-xs text-muted-foreground mt-2">
-            Active tab: {activeTab}
-          </p>
         </div>
 
         {activeTab === "dashboard" && (
           <>
-            <div className="mb-8">
+            <div className="mb-10">
               <WaterWallet
-                credits={credits}
-                litres={litres}
+                credits={engine.credits}
+                litres={engine.litres}
                 onRedeem={handleRedeem}
               />
             </div>
             <div className="mb-8">
               <StatsCards />
             </div>
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
               <div className="lg:col-span-3">
                 <MarketChart />
               </div>
@@ -149,4 +128,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default Summary;

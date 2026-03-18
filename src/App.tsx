@@ -6,11 +6,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Droplets, Menu } from "lucide-react";
-import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
 import Corporate from "./pages/Corporate";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
+import Landing from "./pages/Landing";
+import Summary from "./pages/Summary";
 
 const queryClient = new QueryClient();
 
@@ -54,6 +55,14 @@ const App = () => (
               <main className="flex-1 transition-all duration-300 pt-2">
                 <Routes>
                   <Route path="/" element={<Landing />} />
+                  <Route
+                    path="/summary"
+                    element={
+                      <div className="max-w-7xl mx-auto w-full px-4 py-6">
+                        <Summary />
+                      </div>
+                    }
+                  />
                   <Route
                     path="/dashboard"
                     element={
